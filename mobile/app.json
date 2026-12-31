@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Lumina Studio",
+    "slug": "lumina-studio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0B0D",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.luminastudio.editor",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Lumina Studio needs access to your photo library to import and edit photos.",
+        "NSPhotoLibraryAddUsageDescription": "Lumina Studio needs permission to save your edited photos to your library.",
+        "NSCameraUsageDescription": "Lumina Studio uses the camera to capture photos for editing."
+      }
+    },
+    "android": {
+      "package": "com.luminastudio.editor",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0B0D",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Lumina Studio to use your camera with live filters."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Lumina Studio to access your photos for editing.",
+          "cameraPermission": "Allow Lumina Studio to take photos with your camera."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Lumina Studio to save edited photos to your gallery.",
+          "savePhotosPermission": "Allow Lumina Studio to save edited photos to your gallery."
+        }
+      ],
+      "expo-sharing",
+      "expo-font"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
