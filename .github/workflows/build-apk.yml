@@ -39,11 +39,18 @@ jobs:
         working-directory: mobile
         run: npx expo prebuild --platform android --non-interactive
 
+      - name: Disable R8 minification for safe native release APK
+        working-directory: mobile/android
+        run: |
+          sed -i 's/android.enableMinifyInReleaseBuilds=true/android.enableMinifyInReleaseBuilds=false/g' gradle.properties
+          sed -i 's/expo.useLegacyPackaging=false/expo.useLegacyPackaging=true/g' gradle.properties
+          echo "android.enableShrinkResourcesInReleaseBuilds=false" >> gradle.properties
+
       - name: Build release APK
         working-directory: mobile/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a -Pandroid.enableMinifyInReleaseBuilds=false -Pandroid.enableShrinkResourcesInReleaseBuilds=false -Pexpo.useLegacyPackaging=true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
