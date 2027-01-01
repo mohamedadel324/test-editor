@@ -746,11 +746,46 @@ function EditorScreen() {
   );
 }
 
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { error: string | null }
+> {
+  state = { error: null as string | null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error: error?.message || 'Unexpected error' };
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <View style={{ flex: 1, backgroundColor: '#121214', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+          <Text style={{ color: '#F4F4F5', fontSize: 16, fontWeight: '600', marginBottom: 8 }}>
+            Lumina Studio hit an error
+          </Text>
+          <Text style={{ color: '#A1A1AA', fontSize: 12, textAlign: 'center', marginBottom: 18 }}>
+            {this.state.error}
+          </Text>
+          <TouchableOpacity
+            onPress={() => this.setState({ error: null })}
+            style={{ backgroundColor: '#38BDF8', paddingHorizontal: 18, paddingVertical: 10, borderRadius: 8 }}
+          >
+            <Text style={{ color: '#09090B', fontWeight: '700' }}>Reload</Text>
+          </TouchableOpacity>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <EditorScreen />
-    </SafeAreaProvider>
+    <AppErrorBoundary>
+      <SafeAreaProvider>
+        <EditorScreen />
+      </SafeAreaProvider>
+    </AppErrorBoundary>
   );
 }
 
